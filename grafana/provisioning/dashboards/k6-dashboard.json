@@ -1,0 +1,155 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+
+    { "datasource": { "type": "influxdb", "uid": "influxdb" }, "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "short" }, "overrides": [] }, "gridPos": { "h": 4, "w": 4, "x": 0, "y": 0 }, "id": 100, "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "center", "orientation": "auto", "reduceOptions": { "values": false, "calcs": ["lastNotNull"], "fields": "" }, "text": {}, "textMode": "auto" }, "pluginVersion": "9.0.0", "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "query": "SELECT count(\"value\") FROM \"login_duration\" WHERE $timeFilter", "rawQuery": true, "refId": "A", "resultFormat": "time_series" }], "title": "🌐 Web — Login OK", "type": "stat" },
+
+    { "datasource": { "type": "influxdb", "uid": "influxdb" }, "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }] }, "unit": "short" }, "overrides": [] }, "gridPos": { "h": 4, "w": 4, "x": 4, "y": 0 }, "id": 101, "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "center", "orientation": "auto", "reduceOptions": { "values": false, "calcs": ["lastNotNull"], "fields": "" }, "text": {}, "textMode": "auto" }, "pluginVersion": "9.0.0", "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "query": "SELECT count(\"value\") FROM \"checks\" WHERE \"check\" = 'Login Bem Sucedido (JSON com login_cliente:1)' AND \"value\" = 0 AND $timeFilter", "rawQuery": true, "refId": "A", "resultFormat": "time_series" }], "title": "🌐 Web — Login Erro", "type": "stat" },
+
+    { "datasource": { "type": "influxdb", "uid": "influxdb" }, "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "short" }, "overrides": [] }, "gridPos": { "h": 4, "w": 4, "x": 8, "y": 0 }, "id": 102, "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "center", "orientation": "auto", "reduceOptions": { "values": false, "calcs": ["lastNotNull"], "fields": "" }, "text": {}, "textMode": "auto" }, "pluginVersion": "9.0.0", "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "query": "SELECT count(\"value\") FROM \"upload_duration\" WHERE $timeFilter", "rawQuery": true, "refId": "A", "resultFormat": "time_series" }], "title": "🌐 Web — Upload OK", "type": "stat" },
+
+    { "datasource": { "type": "influxdb", "uid": "influxdb" }, "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }] }, "unit": "short" }, "overrides": [] }, "gridPos": { "h": 4, "w": 4, "x": 12, "y": 0 }, "id": 103, "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "center", "orientation": "auto", "reduceOptions": { "values": false, "calcs": ["lastNotNull"], "fields": "" }, "text": {}, "textMode": "auto" }, "pluginVersion": "9.0.0", "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "query": "SELECT count(\"value\") FROM \"checks\" WHERE (\"check\" = 'Upload Bem Sucedido (Status 200/201)' OR \"check\" = 'Upload com Status < 400') AND \"value\" = 0 AND $timeFilter", "rawQuery": true, "refId": "A", "resultFormat": "time_series" }], "title": "🌐 Web — Upload Erro", "type": "stat" },
+
+    { "datasource": { "type": "influxdb", "uid": "influxdb" }, "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "short" }, "overrides": [] }, "gridPos": { "h": 4, "w": 4, "x": 16, "y": 0 }, "id": 104, "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "center", "orientation": "auto", "reduceOptions": { "values": false, "calcs": ["lastNotNull"], "fields": "" }, "text": {}, "textMode": "auto" }, "pluginVersion": "9.0.0", "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "query": "SELECT count(\"value\") FROM \"logout_duration\" WHERE $timeFilter", "rawQuery": true, "refId": "A", "resultFormat": "time_series" }], "title": "🌐 Web — Logout OK", "type": "stat" },
+
+    { "datasource": { "type": "influxdb", "uid": "influxdb" }, "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }] }, "unit": "short" }, "overrides": [] }, "gridPos": { "h": 4, "w": 4, "x": 20, "y": 0 }, "id": 105, "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "center", "orientation": "auto", "reduceOptions": { "values": false, "calcs": ["lastNotNull"], "fields": "" }, "text": {}, "textMode": "auto" }, "pluginVersion": "9.0.0", "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "query": "SELECT count(\"value\") FROM \"checks\" WHERE \"check\" = 'Logout Bem Sucedido (Status 200 ou 302)' AND \"value\" = 0 AND $timeFilter", "rawQuery": true, "refId": "A", "resultFormat": "time_series" }], "title": "🌐 Web — Logout Erro", "type": "stat" },
+
+    { "datasource": { "type": "influxdb", "uid": "influxdb" }, "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "short" }, "overrides": [] }, "gridPos": { "h": 4, "w": 4, "x": 0, "y": 4 }, "id": 200, "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "center", "orientation": "auto", "reduceOptions": { "values": false, "calcs": ["lastNotNull"], "fields": "" }, "text": {}, "textMode": "auto" }, "pluginVersion": "9.0.0", "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "query": "SELECT count(\"value\") FROM \"api_upload_duration\" WHERE $timeFilter", "rawQuery": true, "refId": "A", "resultFormat": "time_series" }], "title": "🔌 API — Upload OK", "type": "stat" },
+
+    { "datasource": { "type": "influxdb", "uid": "influxdb" }, "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }] }, "unit": "short" }, "overrides": [] }, "gridPos": { "h": 4, "w": 4, "x": 4, "y": 4 }, "id": 201, "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "center", "orientation": "auto", "reduceOptions": { "values": false, "calcs": ["lastNotNull"], "fields": "" }, "text": {}, "textMode": "auto" }, "pluginVersion": "9.0.0", "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "query": "SELECT count(\"value\") FROM \"checks\" WHERE \"check\" = 'upload: status 200' AND \"value\" = 0 AND $timeFilter", "rawQuery": true, "refId": "A", "resultFormat": "time_series" }], "title": "🔌 API — Upload Erro", "type": "stat" },
+
+    { "datasource": { "type": "influxdb", "uid": "influxdb" }, "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "short" }, "overrides": [] }, "gridPos": { "h": 4, "w": 4, "x": 8, "y": 4 }, "id": 202, "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "center", "orientation": "auto", "reduceOptions": { "values": false, "calcs": ["lastNotNull"], "fields": "" }, "text": {}, "textMode": "auto" }, "pluginVersion": "9.0.0", "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "query": "SELECT count(\"value\") FROM \"api_signatarios_duration\" WHERE $timeFilter", "rawQuery": true, "refId": "A", "resultFormat": "time_series" }], "title": "🔌 API — Signatário OK", "type": "stat" },
+
+    { "datasource": { "type": "influxdb", "uid": "influxdb" }, "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }] }, "unit": "short" }, "overrides": [] }, "gridPos": { "h": 4, "w": 4, "x": 12, "y": 4 }, "id": 203, "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "center", "orientation": "auto", "reduceOptions": { "values": false, "calcs": ["lastNotNull"], "fields": "" }, "text": {}, "textMode": "auto" }, "pluginVersion": "9.0.0", "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "query": "SELECT count(\"value\") FROM \"checks\" WHERE \"check\" = 'signatarios: status 200' AND \"value\" = 0 AND $timeFilter", "rawQuery": true, "refId": "A", "resultFormat": "time_series" }], "title": "🔌 API — Signatário Erro", "type": "stat" },
+
+    { "datasource": { "type": "influxdb", "uid": "influxdb" }, "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "short" }, "overrides": [] }, "gridPos": { "h": 4, "w": 4, "x": 16, "y": 4 }, "id": 204, "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "center", "orientation": "auto", "reduceOptions": { "values": false, "calcs": ["lastNotNull"], "fields": "" }, "text": {}, "textMode": "auto" }, "pluginVersion": "9.0.0", "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "query": "SELECT count(\"value\") FROM \"api_envio_duration\" WHERE $timeFilter", "rawQuery": true, "refId": "A", "resultFormat": "time_series" }], "title": "🔌 API — Envio OK", "type": "stat" },
+
+    { "datasource": { "type": "influxdb", "uid": "influxdb" }, "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }] }, "unit": "short" }, "overrides": [] }, "gridPos": { "h": 4, "w": 4, "x": 20, "y": 4 }, "id": 205, "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "center", "orientation": "auto", "reduceOptions": { "values": false, "calcs": ["lastNotNull"], "fields": "" }, "text": {}, "textMode": "auto" }, "pluginVersion": "9.0.0", "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "query": "SELECT count(\"value\") FROM \"checks\" WHERE \"check\" = 'envio: status 200' AND \"value\" = 0 AND $timeFilter", "rawQuery": true, "refId": "A", "resultFormat": "time_series" }], "title": "🔌 API — Envio Erro", "type": "stat" },
+
+    {
+      "datasource": { "type": "influxdb", "uid": "influxdb" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "barAlignment": 0, "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": { "tooltip": false, "viz": false, "legend": false }, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "id": 1,
+      "options": { "legend": { "calcs": ["lastNotNull", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
+      "pluginVersion": "9.0.0",
+      "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "groupBy": [{ "params": ["$__interval"], "type": "time" }], "measurement": "vus", "orderByTime": "ASC", "policy": "default", "refId": "A", "resultFormat": "time_series", "select": [[{ "params": ["value"], "type": "field" }, { "params": [], "type": "mean" }]], "tags": [] }],
+      "title": "Virtual Users (VUs)",
+      "type": "timeseries"
+    },
+
+    {
+      "datasource": { "type": "influxdb", "uid": "influxdb" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "barAlignment": 0, "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": { "tooltip": false, "viz": false, "legend": false }, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "reqps" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "id": 2,
+      "options": { "legend": { "calcs": ["lastNotNull", "max", "mean"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
+      "pluginVersion": "9.0.0",
+      "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "groupBy": [{ "params": ["$__interval"], "type": "time" }], "measurement": "http_reqs", "orderByTime": "ASC", "policy": "default", "refId": "A", "resultFormat": "time_series", "select": [[{ "params": ["value"], "type": "field" }, { "params": [], "type": "sum" }, { "params": ["1s"], "type": "non_negative_derivative" }]], "tags": [] }],
+      "title": "Request Rate (req/s)",
+      "type": "timeseries"
+    },
+
+    {
+      "datasource": { "type": "influxdb", "uid": "influxdb" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "barAlignment": 0, "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": { "tooltip": false, "viz": false, "legend": false }, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "ms" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "id": 3,
+      "options": { "legend": { "calcs": ["lastNotNull", "mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
+      "pluginVersion": "9.0.0",
+      "targets": [
+        { "alias": "P50", "datasource": { "type": "influxdb", "uid": "influxdb" }, "groupBy": [{ "params": ["$__interval"], "type": "time" }], "measurement": "http_req_duration", "orderByTime": "ASC", "policy": "default", "refId": "A", "resultFormat": "time_series", "select": [[{ "params": ["value"], "type": "field" }, { "params": [50], "type": "percentile" }]], "tags": [] },
+        { "alias": "P95", "datasource": { "type": "influxdb", "uid": "influxdb" }, "groupBy": [{ "params": ["$__interval"], "type": "time" }], "hide": false, "measurement": "http_req_duration", "orderByTime": "ASC", "policy": "default", "refId": "B", "resultFormat": "time_series", "select": [[{ "params": ["value"], "type": "field" }, { "params": [95], "type": "percentile" }]], "tags": [] },
+        { "alias": "P99", "datasource": { "type": "influxdb", "uid": "influxdb" }, "groupBy": [{ "params": ["$__interval"], "type": "time" }], "hide": false, "measurement": "http_req_duration", "orderByTime": "ASC", "policy": "default", "refId": "C", "resultFormat": "time_series", "select": [[{ "params": ["value"], "type": "field" }, { "params": [99], "type": "percentile" }]], "tags": [] }
+      ],
+      "title": "Response Time (P50, P95, P99)",
+      "type": "timeseries"
+    },
+
+    {
+      "datasource": { "type": "influxdb", "uid": "influxdb" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "barAlignment": 0, "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": { "tooltip": false, "viz": false, "legend": false }, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "max": 1, "min": 0, "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "percentunit" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "id": 4,
+      "options": { "legend": { "calcs": ["lastNotNull", "mean"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
+      "pluginVersion": "9.0.0",
+      "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "groupBy": [{ "params": ["$__interval"], "type": "time" }], "measurement": "http_req_failed", "orderByTime": "ASC", "policy": "default", "refId": "A", "resultFormat": "time_series", "select": [[{ "params": ["value"], "type": "field" }, { "params": [], "type": "mean" }]], "tags": [] }],
+      "title": "Error Rate",
+      "type": "timeseries"
+    },
+
+    {
+      "datasource": { "type": "influxdb", "uid": "influxdb" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "barAlignment": 0, "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": { "tooltip": false, "viz": false, "legend": false }, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "max": 1, "min": 0, "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "percentunit" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 24 },
+      "id": 5,
+      "options": { "legend": { "calcs": ["lastNotNull", "mean"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
+      "pluginVersion": "9.0.0",
+      "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "groupBy": [{ "params": ["$__interval"], "type": "time" }], "measurement": "checks", "orderByTime": "ASC", "policy": "default", "refId": "A", "resultFormat": "time_series", "select": [[{ "params": ["value"], "type": "field" }, { "params": [], "type": "mean" }]], "tags": [] }],
+      "title": "Checks Pass Rate",
+      "type": "timeseries"
+    },
+
+    {
+      "datasource": { "type": "influxdb", "uid": "influxdb" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "barAlignment": 0, "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": { "tooltip": false, "viz": false, "legend": false }, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 24 },
+      "id": 7,
+      "options": { "legend": { "calcs": ["lastNotNull", "sum"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
+      "pluginVersion": "9.0.0",
+      "targets": [{ "datasource": { "type": "influxdb", "uid": "influxdb" }, "groupBy": [{ "params": ["$__interval"], "type": "time" }], "measurement": "iterations", "orderByTime": "ASC", "policy": "default", "refId": "A", "resultFormat": "time_series", "select": [[{ "params": ["value"], "type": "field" }, { "params": [], "type": "sum" }, { "params": ["1s"], "type": "non_negative_derivative" }]], "tags": [] }],
+      "title": "Iterations per Second",
+      "type": "timeseries"
+    },
+
+    {
+      "datasource": { "type": "influxdb", "uid": "influxdb" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "barAlignment": 0, "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": { "tooltip": false, "viz": false, "legend": false }, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "ms" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 32 },
+      "id": 6,
+      "options": { "legend": { "calcs": ["lastNotNull", "mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
+      "pluginVersion": "9.0.0",
+      "targets": [
+        { "alias": "Login", "datasource": { "type": "influxdb", "uid": "influxdb" }, "groupBy": [{ "params": ["$__interval"], "type": "time" }], "measurement": "login_duration", "orderByTime": "ASC", "policy": "default", "refId": "A", "resultFormat": "time_series", "select": [[{ "params": ["value"], "type": "field" }, { "params": [], "type": "mean" }]], "tags": [] },
+        { "alias": "Upload", "datasource": { "type": "influxdb", "uid": "influxdb" }, "groupBy": [{ "params": ["$__interval"], "type": "time" }], "hide": false, "measurement": "upload_duration", "orderByTime": "ASC", "policy": "default", "refId": "B", "resultFormat": "time_series", "select": [[{ "params": ["value"], "type": "field" }, { "params": [], "type": "mean" }]], "tags": [] },
+        { "alias": "Logout", "datasource": { "type": "influxdb", "uid": "influxdb" }, "groupBy": [{ "params": ["$__interval"], "type": "time" }], "hide": false, "measurement": "logout_duration", "orderByTime": "ASC", "policy": "default", "refId": "C", "resultFormat": "time_series", "select": [[{ "params": ["value"], "type": "field" }, { "params": [], "type": "mean" }]], "tags": [] }
+      ],
+      "title": "🌐 Web — Duração por Etapa (Login / Upload / Logout)",
+      "type": "timeseries"
+    },
+
+    {
+      "datasource": { "type": "influxdb", "uid": "influxdb" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "barAlignment": 0, "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": { "tooltip": false, "viz": false, "legend": false }, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "ms" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 32 },
+      "id": 8,
+      "options": { "legend": { "calcs": ["lastNotNull", "mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
+      "pluginVersion": "9.0.0",
+      "targets": [
+        { "alias": "Upload API", "datasource": { "type": "influxdb", "uid": "influxdb" }, "groupBy": [{ "params": ["$__interval"], "type": "time" }], "measurement": "api_upload_duration", "orderByTime": "ASC", "policy": "default", "refId": "A", "resultFormat": "time_series", "select": [[{ "params": ["value"], "type": "field" }, { "params": [], "type": "mean" }]], "tags": [] },
+        { "alias": "Signatário", "datasource": { "type": "influxdb", "uid": "influxdb" }, "groupBy": [{ "params": ["$__interval"], "type": "time" }], "hide": false, "measurement": "api_signatarios_duration", "orderByTime": "ASC", "policy": "default", "refId": "B", "resultFormat": "time_series", "select": [[{ "params": ["value"], "type": "field" }, { "params": [], "type": "mean" }]], "tags": [] },
+        { "alias": "Envio", "datasource": { "type": "influxdb", "uid": "influxdb" }, "groupBy": [{ "params": ["$__interval"], "type": "time" }], "hide": false, "measurement": "api_envio_duration", "orderByTime": "ASC", "policy": "default", "refId": "C", "resultFormat": "time_series", "select": [[{ "params": ["value"], "type": "field" }, { "params": [], "type": "mean" }]], "tags": [] }
+      ],
+      "title": "🔌 API — Duração por Etapa (Upload / Signatário / Envio)",
+      "type": "timeseries"
+    }
+
+  ],
+  "refresh": "5s",
+  "schemaVersion": 37,
+  "style": "dark",
+  "tags": ["k6", "load-testing"],
+  "templating": { "list": [] },
+  "time": { "from": "now-15m", "to": "now" },
+  "timepicker": {},
+  "timezone": "",
+  "title": "K6 Load Testing Dashboard",
+  "uid": "k6-dashboard",
+  "version": 1
+}

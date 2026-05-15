@@ -1,0 +1,101 @@
+services:
+  # ========== Aplicação Node.js (Dashboard) ==========
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: k6-dashboard
+    ports:
+      - "4000:4000"
+      - "4001:4001"
+    environment:
+      - NODE_ENV=development
+      - PORT=4000
+      - WS_PORT=4001
+      - INFLUXDB_URL=http://influxdb:8086
+    volumes:
+      # Hot reload - mapeia código fonte
+      - .:/app
+      - /app/node_modules
+      # Volume para uploads persistentes
+      - uploads-data:/app/uploads
+      # Mapeia logs para diretório local
+      - ./logs:/app/logs
+    depends_on:
+      influxdb:
+        condition: service_healthy
+    networks:
+      - k6-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:4000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ========== InfluxDB (Banco de Métricas) ==========
+  influxdb:
+    image: influxdb:1.8
+    container_name: k6-influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      - INFLUXDB_DB=k6
+      - INFLUXDB_HTTP_AUTH_ENABLED=false
+      - INFLUXDB_ADMIN_USER=admin
+      - INFLUXDB_ADMIN_PASSWORD=admin
+    volumes:
+      - influxdb-data:/var/lib/influxdb
+    networks:
+      - k6-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8086/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ========== Grafana (Visualização) ==========
+  grafana:
+    image: grafana/grafana:11.6.0
+    container_name: k6-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+      - GF_SERVER_ROOT_URL=http://localhost:3000
+      - GF_INSTALL_PLUGINS=grafana-clock-panel
+      - GF_SECURITY_ALLOW_EMBEDDING=true
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+    depends_on:
+      influxdb:
+        condition: service_healthy
+    networks:
+      - k6-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  influxdb-data:
+    driver: local
+  grafana-data:
+    driver: local
+  uploads-data:
+    driver: local
+
+networks:
+  k6-network:
+    driver: bridge
+    name: k6-network
+

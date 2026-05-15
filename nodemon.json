@@ -1,0 +1,14 @@
+{
+  "watch": ["src/"],
+  "ignore": [
+    "k6-scripts/options.js",
+    "k6-scripts/usuarios-data.js",
+    "k6-scripts/arquivo-teste-data.js",
+    "logs/*",
+    "uploads/*",
+    "node_modules/*"
+  ],
+  "ext": "js,json,html,css",
+  "verbose": false
+}
+

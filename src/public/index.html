@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K6 Test Dashboard - D4Sign</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>⚡ K6 Test Dashboard</h1>
+                <p>Configuração e Execução de Testes de Carga</p>
+            </div>
+            <div class="status-badge" id="statusBadge">
+                <span class="status-dot"></span>
+                <span class="status-text">Pronto</span>
+            </div>
+        </header>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab('config')">
+                ⚙️ Configuração
+            </button>
+            <button class="tab-button" onclick="openTab('execution')">
+                🚀 Execução
+            </button>
+            <button class="tab-button" onclick="openTab('results')">
+                📊 Resultados
+            </button>
+        </div>
+
+        <!-- Tab: Configuração -->
+        <div id="config" class="tab-content active">
+            <div class="card">
+                <h2>📝 Configurar Teste</h2>
+                
+                <!-- Tipo de Script -->
+                <div class="form-group">
+                    <label>
+                        Script de Teste
+                        <span class="info-tooltip" data-tooltip="Web: fluxo Login → Upload → Logout via navegador. API: fluxo Upload → Signatário → Envio via API REST D4Sign">ℹ️</span>
+                    </label>
+                    <select id="scriptType" onchange="onScriptTypeChange()">
+                        <option value="web">Web (Login → Upload → Logout)</option>
+                        <option value="api">API (Upload → Signatário → Envio)</option>
+                    </select>
+                </div>
+
+                <!-- Tipo de Teste -->
+                <div class="form-group" id="testTypeGroup">
+                    <label>
+                        Tipo de Teste
+                        <span class="info-tooltip" data-tooltip="Define o padrão de carga do teste. Smoke = teste mínimo, Load = carga normal, Stress = carga alta, Spike = pico repentino">ℹ️</span>
+                    </label>
+                    <select id="testType" onchange="loadPreset()">
+                        <option value="custom">Personalizado</option>
+                        <option value="smoke">Smoke Test (2 VUs, 2min)</option>
+                        <option value="load">Load Test (10-20 VUs, 9min)</option>
+                        <option value="stress">Stress Test (até 100 VUs, 16min)</option>
+                        <option value="spike">Spike Test (pico de 100 VUs, 6min)</option>
+                    </select>
+                </div>
+
+                <!-- Stages -->
+                <div class="form-group">
+                    <label>
+                        Stages (Fases do Teste) 
+                        <span class="info-tooltip" data-tooltip="Cada stage define uma fase do teste: Duração (quanto tempo) e Target (quantos VUs ativos nessa fase)">ℹ️</span>
+                    </label>
+                    <div id="stagesContainer"></div>
+                    <button class="btn-secondary" onclick="addStage()">+ Adicionar Stage</button>
+                </div>
+
+                <!-- Thresholds -->
+                <h3>
+                    🎯 Thresholds (Critérios de Sucesso) 
+                    <span class="info-tooltip" data-tooltip="Thresholds definem os critérios de sucesso do teste. Se algum threshold não for atingido, o teste é considerado falho. Use para validar performance mínima aceitável">ℹ️</span>
+                </h3>
+                
+                <div class="threshold-grid">
+                    <div class="form-group">
+                        <label>
+                            P95 < (ms) 
+                            <span class="info-tooltip" data-tooltip="95% das requisições devem responder em menos tempo que este valor. Ex: 2000ms = 95% das requisições abaixo de 2 segundos">ℹ️</span>
+                        </label>
+                        <input type="number" id="thresholdP95" value="2000">
+                        <small>95% das requisições abaixo deste tempo</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            Taxa de Erro < (%) 
+                            <span class="info-tooltip" data-tooltip="Percentual máximo de requisições que podem falhar. Ex: 0.01 = máximo 1% de erros permitido">ℹ️</span>
+                        </label>
+                        <input type="number" step="0.01" id="thresholdErrorRate" value="0.01">
+                        <small>Máximo 1% de erros</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            Checks Pass > (%) 
+                            <span class="info-tooltip" data-tooltip="Percentual mínimo de validações que devem passar. Ex: 0.90 = pelo menos 90% dos checks devem ser bem-sucedidos">ℹ️</span>
+                        </label>
+                        <input type="number" step="0.01" id="thresholdChecks" value="0.90">
+                        <small>Mínimo 90% de checks passando</small>
+                    </div>
+                </div>
+
+                <div id="webThresholdsGroup">
+                    <h4>
+                        Thresholds por Etapa (P99)
+                        <span class="info-tooltip" data-tooltip="Thresholds específicos para cada etapa do fluxo (Login, Upload, Logout). P99 = 99% das operações devem estar abaixo do tempo definido">ℹ️</span>
+                    </h4>
+                    <div class="threshold-grid">
+                        <div class="form-group">
+                            <label>
+                                Login P99 < (ms)
+                                <span class="info-tooltip" data-tooltip="99% das operações de login devem responder abaixo deste tempo.">ℹ️</span>
+                            </label>
+                            <input type="number" id="thresholdLoginP99" value="5000">
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                Upload P99 < (ms)
+                                <span class="info-tooltip" data-tooltip="99% das operações de upload devem responder abaixo deste tempo.">ℹ️</span>
+                            </label>
+                            <input type="number" id="thresholdUploadP99" value="8000">
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                Logout P99 < (ms)
+                                <span class="info-tooltip" data-tooltip="99% das operações de logout devem responder abaixo deste tempo.">ℹ️</span>
+                            </label>
+                            <input type="number" id="thresholdLogoutP99" value="3000">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload CSV (apenas Web) -->
+                <div id="webUsersGroup">
+                    <h3>
+                        👥 Dados de Usuários
+                        <span class="info-tooltip" data-tooltip="Configure os dados dos usuários que serão usados no teste.">ℹ️</span>
+                    </h3>
+                    <div class="form-group">
+                        <label>
+                            Upload CSV de Usuários
+                            <span class="info-tooltip" data-tooltip="Arquivo CSV com credenciais dos usuários para teste. Deve ter as colunas: usuario (email), senha, uuid_cofre (ID do cofre)">ℹ️</span>
+                        </label>
+                        <input type="file" id="csvFile" accept=".csv" onchange="uploadCSV()">
+                        <small>CSV deve conter: usuario, senha, uuid_cofre</small>
+                        <div id="csvInfo" class="info-box" style="display:none;"></div>
+                    </div>
+                    <div class="form-group" id="userCountGroup" style="display:none;">
+                        <label>
+                            Quantidade de Usuários para Teste
+                            <span class="info-tooltip" data-tooltip="Quantos usuários do CSV serão usados no teste.">ℹ️</span>
+                        </label>
+                        <input type="number" id="userCount" min="1" value="100" onchange="validateUserCount()">
+                        <small id="userCountHint">Selecione quantos usuários usar no teste (máx: <span id="maxUsers">0</span>)</small>
+                        <div id="userCountError" class="error-box" style="display:none;"></div>
+                    </div>
+                </div>
+
+                <!-- Aviso modo API -->
+                <div id="apiInfoBox" style="display:none; margin-bottom:16px; padding:14px; background:#f0f9eb; border:1px solid #b7eb8f; border-radius:8px;">
+                    <strong>Modo API D4Sign</strong><br>
+                    As credenciais (tokenAPI, cryptKey, uuidSafe e signatário) são configuradas diretamente em <code>k6-scripts/api-config.js</code>.<br>
+                    As stages acima controlam a carga do teste.
+                </div>
+
+                <!-- Upload Arquivo de Teste -->
+                <h3>
+                    📄 Arquivo para Upload no Teste 
+                    <span class="info-tooltip" data-tooltip="Arquivo que será enviado ao servidor durante a etapa de Upload do teste. O tamanho e tipo do arquivo afetam o tempo de resposta">ℹ️</span>
+                </h3>
+                <div class="form-group">
+                    <label>
+                        Upload Arquivo de Teste (PDF, DOC, etc) 
+                        <span class="info-tooltip" data-tooltip="Arquivo que será enviado para o servidor durante o teste de upload. Pode ser PDF, DOC, imagem, etc. O tamanho do arquivo afeta o tempo de upload">ℹ️</span>
+                    </label>
+                    <input type="file" id="testFile" accept=".pdf,.doc,.docx,.txt,.jpg,.png" onchange="uploadTestFile()">
+                    <small>Arquivo que será enviado no teste de upload</small>
+                    <div id="testFileInfo" class="info-box" style="display:none;"></div>
+                </div>
+
+                <!-- Salvar Configuração -->
+                <div class="form-actions">
+                    <button class="btn-primary" onclick="saveConfig()">💾 Salvar Configuração</button>
+                    <button class="btn-secondary" onclick="resetConfig()">🔄 Resetar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Execução -->
+        <div id="execution" class="tab-content">
+            <div class="card">
+                <h2>🚀 Executar Teste</h2>
+                
+                <div class="execution-info">
+                    <div class="info-card">
+                        <h4>Configuração Atual</h4>
+                        <div id="currentConfig">
+                            <p>Configure o teste na aba "Configuração"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="execution-controls">
+                    <button class="btn-start" id="btnStart" onclick="startTest()">
+                        ▶️ Iniciar Teste
+                    </button>
+                    <button class="btn-stop" id="btnStop" onclick="stopTest()" disabled>
+                        ⏹️ Parar Teste
+                    </button>
+                </div>
+
+                <!-- Logs em Tempo Real -->
+                <div class="logs-container">
+                    <div class="logs-header">
+                        <h3>📋 Logs em Tempo Real</h3>
+                        <button class="btn-secondary btn-sm" onclick="clearLogs()">Limpar</button>
+                    </div>
+                    <div id="logsContent" class="logs-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Resultados -->
+        <div id="results" class="tab-content">
+            <div class="card">
+                <h2>📊 Visualizar Resultados</h2>
+                
+                <div class="alert-info" style="margin-bottom: 20px; padding: 15px; background: #E6F7FF; border: 1px solid #91D5FF; border-radius: 8px;">
+                    <strong>ℹ️ Como visualizar:</strong><br>
+                    1. Clique no botão abaixo para abrir o Grafana<br>
+                    2. O dashboard "K6 Load Testing Dashboard" já está configurado!<br>
+                    3. Login: admin / admin (se solicitado)
+                </div>
+                
+                <div class="results-actions">
+                    <a href="http://localhost:3000/d/k6-dashboard" target="_blank" class="btn-primary">
+                        📈 Abrir Dashboard K6 no Grafana
+                    </a>
+                    <a href="http://localhost:3000" target="_blank" class="btn-secondary">
+                        🔧 Abrir Grafana (Home)
+                    </a>
+                </div>
+
+                <!-- Iframe do Grafana -->
+                <div class="grafana-container">
+                    <iframe 
+                        id="grafanaFrame"
+                        src="http://localhost:3000/d/k6-dashboard?orgId=1&refresh=5s&kiosk=tv"
+                        frameborder="0">
+                    </iframe>
+                    <p class="iframe-fallback">
+                        Se o Grafana não carregar no iframe, <a href="http://localhost:3000/d/k6-dashboard" target="_blank">clique aqui para abrir em nova aba</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
