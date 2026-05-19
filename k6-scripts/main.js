@@ -1,44 +1,26 @@
 // main.js
 
-import http from 'k6/http';
 import { check, sleep, group } from 'k6';
 import { Trend } from 'k6/metrics';
-import { SharedArray } from 'k6/data';
 import { login } from './login.js';
-import { getCsrfToken } from './pegarToken.js'; 
-import { urlbase, user } from './config.js';
+import { getCsrfToken } from './pegarToken.js';
 import { uploadFile } from './upload.js';
 import { logout } from './logout.js';
 import { options } from './options.js';
+import { user } from './config.js';
 
 // ========== EXPORTAR OPÇÕES DE TESTE ==========
 export { options };
-
-// ========== CARREGAR DADOS DE USUÁRIOS ==========
-// Importa os dados de usuários (gerado dinamicamente pelo servidor ou usa padrão)
-import { usuarios as usuariosData } from './usuarios-data.js';
-
-const usuarios = new SharedArray('usuarios', function() {
-    return usuariosData;
-});
-
-console.log(`✅ Carregados ${usuarios.length} usuário(s) para o teste`);
 
 // ========== MÉTRICAS CUSTOMIZADAS ==========
 const loginDuration = new Trend('login_duration');
 const uploadDuration = new Trend('upload_duration');
 const logoutDuration = new Trend('logout_duration');
 
-// ========== CONTADOR SEQUENCIAL DE USUÁRIOS ==========
-let userIndex = 0;
-
 // ========== FUNÇÃO PRINCIPAL DO TESTE ==========
 export default function () {
-    // Seleciona o próximo usuário sequencialmente (round-robin)
-    const usuarioAtual = usuarios[userIndex % usuarios.length];
-    userIndex++;
-    
-    console.log(`[VU ${__VU}] Usando usuário #${userIndex}: ${usuarioAtual.usuario}`);
+    // Todos os VUs utilizam o mesmo usuário e cofre definidos em config.js
+    console.log(`[VU ${__VU}] Executando como: ${user.usuario}`);
     
     // Agrupa todas as requisições do fluxo completo
     group('Fluxo Completo: Login -> Upload -> Logout', () => {
@@ -54,7 +36,7 @@ export default function () {
             // 2. LOGIN
             group('2. Login', () => {
                 const startLogin = Date.now();
-                const resLogin = login(usuarioAtual, token);
+                const resLogin = login(user, token);
                 const durationLogin = Date.now() - startLogin;
                 
                 if (!resLogin) {
@@ -71,16 +53,17 @@ export default function () {
                 // 3. UPLOAD DE ARQUIVO
                 group('3. Upload de Arquivo', () => {
                     const startUpload = Date.now();
-                    const resUpload = uploadFile(token, usuarioAtual);
+                    const resUpload = uploadFile(token, user);
                     const durationUpload = Date.now() - startUpload;
                     
-                    const uploadSuccess = check(resUpload, { 
+                    const uploadSuccess = check(resUpload, {
                         'Upload com Status < 400': (r) => r.status < 400,
-                        'Upload retornou resposta': (r) => r.body.length > 0
+                        'Upload retornou resposta': (r) => r.body != null && r.body.length > 0
                     });
-                    
+
                     if (!uploadSuccess) {
-                        console.error('❌ Falha no upload. Abortando teste.');
+                        console.error(`❌ Falha no upload. Status: ${resUpload ? resUpload.status : 'null'}`);
+                        console.error(`Corpo da resposta (DEBUG): ${resUpload && resUpload.body ? resUpload.body.substring(0, 500) : 'BODY NULO/VAZIO'}`);
                         return;
                     }
                     
@@ -95,16 +78,16 @@ export default function () {
                         const startLogout = Date.now();
                         const resLogout = logout(token);
                         const durationLogout = Date.now() - startLogout;
-                        
-                        if (!resLogout) {
-                            console.error('❌ Erro ao executar logout.');
+
+                        if (!resLogout || resLogout.status >= 400) {
+                            console.error(`❌ Logout Falhou. Status: ${resLogout ? resLogout.status : 'null'}`);
                             return;
                         }
-                        
+
                         // Registra métrica customizada de duração do logout
                         logoutDuration.add(durationLogout);
                         console.log(`✅ Logout concluído em ${durationLogout}ms`);
-                        
+
                         sleep(Math.random() * 2 + 1); // Sleep aleatório entre 1-3s
                     });
                 });
@@ -117,7 +100,7 @@ export default function () {
 // Executada UMA VEZ antes de todos os VUs iniciarem
 export function setup() {
     console.log('🚀 Iniciando teste de carga...');
-    console.log(`📊 Ambiente: ${__ENV.AMBIENTE || 'hotfix'}`);
+    console.log(`📊 Ambiente: ${__ENV.AMBIENTE || 'homol'}`);
     console.log(`👥 VUs: ${__ENV.VUS || 'conforme options.js'}`);
     return { startTime: Date.now() };
 }

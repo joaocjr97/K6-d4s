@@ -1,11 +1,15 @@
 // Gerado automaticamente pelo Dashboard
-// Data: 2026-05-15T04:16:42.882Z
+// Data: 2026-05-15T05:35:43.068Z
 
 export const options = {
     stages: [
         {
-                "duration": "30s",
-                "target": 50
+                "duration": "2m",
+                "target": 100
+        },
+        {
+                "duration": "3m",
+                "target": 100
         }
 ],
 

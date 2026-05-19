@@ -1,7 +1,7 @@
 // Importações necessárias
 import http from 'k6/http';
 import { check } from 'k6';
-import { urlbase, host_header, user } from './config.js';
+import { urlbase, host_header } from './config.js';
 
 // ⬇️ ALTERAÇÃO: Tente usar o endpoint /login, que é comum para o POST
 

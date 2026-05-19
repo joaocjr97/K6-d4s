@@ -147,11 +147,6 @@ Critérios de sucesso — o teste é considerado falho se algum threshold for vi
 - **CSV de Usuários**: deve conter as colunas `usuario`, `senha`, `uuid_cofre`
 - **Arquivo de Teste**: PDF, DOC ou imagem que será enviado no teste de upload
 
-```csv
-usuario,senha,uuid_cofre
-automacao1@d4sign.com.br,senha123,uuid-do-cofre-aqui
-automacao2@d4sign.com.br,senha123,uuid-do-cofre-aqui
-```
 
 Clique em **Salvar Configuração** ao finalizar.
 

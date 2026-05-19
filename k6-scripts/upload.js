@@ -1,13 +1,13 @@
 import http from 'k6/http';
 import { check } from 'k6';
-import { open } from 'k6'; 
-import {urlupload,cofreid,cofreuuid,host_header,arquivo64,tipoarquivo,nomearquivo} from './config.js'; 
+import { urlupload, cofreuuid, host_header } from './config.js';
 import encoding from 'k6/encoding';
-
-// ⬇️ 1. LÊ O ARQUIVO BINÁRIO NO CONTEXTO INIT (Apenas uma vez por VU)
-// Importa os dados do arquivo (gerado dinamicamente pelo servidor ou usa padrão)
 import { arquivoTeste } from './arquivo-teste-data.js';
 
+// Decodifica o arquivo base64 uma única vez no contexto init (por VU).
+// O arquivo-teste-data.js é gerado pelo server.js antes de cada execução:
+// - Se o usuário fez upload de um arquivo no frontend → usa esse arquivo
+// - Caso contrário → server.js escreve o arquivo padrão do config.js
 const fileData = encoding.b64decode(arquivoTeste.base64, 's');
 const fileName = arquivoTeste.nome;
 const fileMimeType = arquivoTeste.tipo;
@@ -32,7 +32,7 @@ export function uploadFile(token, usuario = null) {
         'uuid-cofre': uuidCofre, // Usa o UUID do usuário atual ou padrão
         'uuid-pasta':'',
         //'id_cofre': cofreid, // Use o nome exato do campo que o backend espera
-         // Campo do arquivo: http.file(dados_binarios, nome_arquivo, tipo_mime)
+        // Campo do arquivo: http.file(dados_binarios, nome_arquivo, tipo_mime)
         // **IMPORTANTE:** O primeiro campo ('arquivo') deve ser o nome exato do campo no formulário HTML/requisição.
         'arquivo': http.file(fileData, fileName, fileMimeType), 
         
@@ -59,7 +59,7 @@ export function uploadFile(token, usuario = null) {
        // 'Resposta não vazia': (r) => r.body.length > 0,
     });
     
-    console.log(`Upload POST -> Status: ${res.status}`);
-    
+    console.log(`Upload POST -> Status: ${res.status} | Body: ${res.body ? res.body.substring(0, 200) : 'NULO'}`);
+
     return res;
 }

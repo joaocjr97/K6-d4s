@@ -426,7 +426,7 @@ function generateDefaultUserDataFile() {
     try {
         const content = `// Dados padrão do config.js
 export const usuarios = [
-    { usuario: 'automacao1@d4sign.com.br', senha: 'd4sign123', uuid_cofre: '07a91406-bc0e-11f0-96ca-0ac5b07a817f' }
+    { usuario: 'automacao@d4sign.com.br', senha: 'd4sign123', uuid_cofre: '27431c09-bf98-418b-8727-1abfabae28c9' }
 ];`;
         fs.writeFileSync(path.join(__dirname, '..', 'k6-scripts', 'usuarios-data.js'), content);
         broadcastLog(`⚠️ Usando usuário padrão do config.js`, 'warning');

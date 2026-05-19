@@ -1,10 +1,21 @@
 // Gerado automaticamente pelo Dashboard
-// Data: 2026-05-15T02:12:20.670Z
+// Data: 2026-05-18T21:03:50.281Z
 
 export const options = {
     stages: [
-        { "duration": "30s", "target": 1 }
-    ],
+        {
+                "duration": "30s",
+                "target": 2
+        },
+        {
+                "duration": "1m",
+                "target": 2
+        },
+        {
+                "duration": "30s",
+                "target": 0
+        }
+],
     
     thresholds: {
         'http_req_duration': ['p(95)<2000'],
@@ -19,7 +30,7 @@ export const options = {
     userAgent: 'K6-LoadTest/1.0',
     
     tags: {
-        test_type: 'stress',
+        test_type: 'smoke',
         environment: 'hotfix',
     },
     
